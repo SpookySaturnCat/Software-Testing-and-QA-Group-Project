@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>My Orders</h1><table><tr><th>Order</th><th>Status</th><th>Total</th><th>Created</th></tr>{% for o in orders %}<tr><td><a href="{{url_for('order_detail',oid=o.id)}}">{{o.order_number}}</a></td><td>{{o.status}}</td><td>${{'%.2f'|format(o.total)}}</td><td>{{o.created_at}}</td></tr>{% endfor %}</table>{% endblock %}
