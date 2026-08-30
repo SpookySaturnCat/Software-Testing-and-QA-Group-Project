@@ -1,6 +1,6 @@
 # Test Data Guide - ShopRight 2.0
 
-The included `seed.sql` provides a small happy-path baseline. Teams should create additional controlled data rather than depending entirely on manual clicking.
+The included `../seed.sql` provides a small happy-path baseline. Teams should create additional controlled data rather than depending entirely on manual clicking.
 
 ## Useful data categories
 - Boundary values immediately below, at, and above every documented numeric/time limit.
