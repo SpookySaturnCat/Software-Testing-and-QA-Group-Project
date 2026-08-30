@@ -17,11 +17,11 @@ SQLite transactional data model (20 tables)
 ```
 
 ## Layers
-- **Presentation/API layer:** Flask routes in `../app.py` and Jinja templates under `../templates`.
-- **Authorization layer:** session-based decorators in `../auth.py`, plus route-specific ownership/role decisions.
-- **Domain layer:** selected calculations and state-transition logic in `../domain.py` where present.
-- **Persistence layer:** `../db.py`, `../schema.sql`, and SQLite records. Foreign keys are enabled for normal connections.
-- **Integration boundaries:** local adapters in `../integrations.py` where the domain calls an external-style service.
+- **Presentation/API layer:** Flask routes in `../application/app.py` and Jinja templates under `../application/templates`.
+- **Authorization layer:** session-based decorators in `../application/auth.py`, plus route-specific ownership/role decisions.
+- **Domain layer:** selected calculations and state-transition logic in `../application/domain.py` where present.
+- **Persistence layer:** `../application/db.py`, `../application/schema.sql`, and SQLite records. Foreign keys are enabled for normal connections.
+- **Integration boundaries:** local adapters in `../application/integrations.py` where the domain calls an external-style service.
 
 ## Testing implications
 The architecture permits tests at several levels: pure/domain unit tests, database-backed integration tests, Flask route/API tests, state-machine tests, and end-to-end workflow tests. Do not assume route decorators or helper functions are correct merely because they exist. Validate business ownership rules and invariant preservation from observable behavior and database evidence.

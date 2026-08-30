@@ -27,7 +27,7 @@ def ensure_cart(db, uid):
 
 @app.before_request
 def bootstrap():
-    if not os.path.exists(os.path.join(os.path.dirname(__file__),'app.db')):
+    if not os.path.exists(os.path.join(os.path.dirname(__file__), 'app.db')):
         init_db()
 
 @app.context_processor

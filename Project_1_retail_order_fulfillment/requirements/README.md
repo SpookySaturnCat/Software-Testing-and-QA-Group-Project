@@ -51,8 +51,8 @@ To reset the supplied sample database, stop the application, delete `app.db`, an
 - `SRS.md` - searchable/editable copy of the same requirements
 - `ARCHITECTURE.md` - high-level component and data-flow description
 - `TEST_DATA.md` - seeded records and useful test-data ideas
-- `../app.py`, domain/integration helpers, `../schema.sql`, `../seed.sql`
-- `../templates` - browser UI
+- `../application/app.py`, domain/integration helpers, `../application/schema.sql`, `../application/seed.sql`
+- `../application/templates` - browser UI
 - `../tests` - intentionally small starter pytest suite
 
 ## Suggested QA workflow
@@ -66,7 +66,7 @@ To reset the supplied sample database, stop the application, delete `app.db`, an
 8. Retest fixes/changes and present a Go / Conditional Go / No-Go recommendation.
 
 ## Endpoint inventory
-The application currently defines approximately **24 route handlers**. Inspect `../app.py` for exact methods and authorization decorators; route discovery itself is part of understanding the test surface.
+The application currently defines approximately **24 route handlers**. Inspect `../application/app.py` for exact methods and authorization decorators; route discovery itself is part of understanding the test surface.
 
 ## Academic-use note
 Use only the synthetic sample data in this package. Do not enter real payment data, health data, credentials, addresses, or other sensitive personal information.
