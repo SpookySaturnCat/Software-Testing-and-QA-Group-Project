@@ -49,7 +49,7 @@ To reset the supplied sample database, stop the application, delete `app.db`, an
 ## Supplied artifacts
 - `SRS.docx` - formatted Software Requirements Specification
 - `SRS.md` - searchable/editable copy of the same requirements
-- `../ARCHITECTURE.md` - high-level component and data-flow description
+- `ARCHITECTURE.md` - high-level component and data-flow description
 - `TEST_DATA.md` - seeded records and useful test-data ideas
 - `../app.py`, domain/integration helpers, `../schema.sql`, `../seed.sql`
 - `../templates` - browser UI
