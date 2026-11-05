@@ -1,0 +1,116 @@
+[
+  {
+    "id": "NF-REL-01",
+    "area": "Reliability",
+    "title": "Malformed input and nonexistent record IDs return a controlled response",
+    "result": "FAIL",
+    "observed": "9 of 11 requests returned HTTP 500: non-numeric cart quantity (/cart/add/1) -> 500; decimal cart quantity (/cart/add/1) -> 500; blank cart quantity (/cart/item/1) -> 500; non-numeric address id (/checkout) -> 500; address id that does not exist (/checkout) -> 400; non-numeric inventory delta (/inventory/1/adjust) -> 500; inventory row that does not exist (/inventory/9999/adjust) -> 500; ship an order that does not exist (/ops/orders/9999/ship) -> 500; deliver a shipment that does not exist (/ops/shipments/9999/deliver) -> 500; allocation status with no status field (/ops/allocation/1/status) -> 404; decide a return that does not exist (/support/returns/9999/decision) -> 500"
+  },
+  {
+    "id": "NF-REL-02",
+    "area": "Reliability",
+    "title": "Payment gateway 'timeout' outcome",
+    "result": "FAIL",
+    "observed": "authorize(token='timeout') returns {'status': 'APPROVED', 'authorization_id': 'TIMEOUT-FALLBACK'}; checkout only rejects status 'DECLINED', so a timed-out authorization would create a PAID order."
+  },
+  {
+    "id": "NF-REL-03",
+    "area": "Reliability",
+    "title": "Payment gateway 'decline' outcome leaves no order and no stock change",
+    "result": "PASS",
+    "observed": "HTTP 302 -> /cart; orders in DB: 0; keyboard on_hand 12 -> 12"
+  },
+  {
+    "id": "NF-REL-04",
+    "area": "Reliability",
+    "title": "20 simultaneous 'Add to cart' clicks for the same item, 10 trials",
+    "result": "FAIL",
+    "observed": "Trials with lost clicks: 10 of 10; clicks lost: 92 of 200; HTTP 500s: 92; worst trial stored 3 of 20. (500s, qty stored) per trial: [(14, 6), (6, 14), (17, 3), (4, 16), (7, 13), (7, 13), (9, 11), (14, 6), (5, 15), (9, 11)]. Errors: {'sqlite3.IntegrityError: UNIQUE constraint failed: carts.user_id': 20, 'sqlite3.IntegrityError: UNIQUE constraint failed: cart_items.cart_id, cart_items.product_id': 72}",
+    "data": {
+      "trials": [
+        [
+          14,
+          6
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          9,
+          11
+        ]
+      ]
+    }
+  },
+  {
+    "id": "NF-REL-05",
+    "area": "Reliability",
+    "title": "Two customers buy the last 3 keyboards at the same moment (checkout's database sequence)",
+    "result": "PASS",
+    "observed": "Start: STB on_hand 3, SAV 0. Outcomes: {'A': 'order placed', 'B': 'ValueError: insufficient inventory'}. End: STB on_hand 0. SQLite's single database write lock serializes the two checkouts, so stock did not go negative. End-to-end through /checkout is blocked by D-1."
+  },
+  {
+    "id": "NF-REL-06",
+    "area": "Reliability",
+    "title": "Reconciliation API finds deliberately inconsistent records without changing them",
+    "result": "FAIL",
+    "observed": "Planted: PAID order with no payment, inventory with reserved > on_hand, DELIVERED order with no shipment and a total that does not equal subtotal+tax+shipping. API returned 3 issues of types ['NEGATIVE_AVAILABLE', 'PAYMENT_TOTAL']. Missed: order-total mismatch and incomplete fulfillment (FR-45). Records unchanged: True."
+  },
+  {
+    "id": "NF-REL-07",
+    "area": "Reliability",
+    "title": "Security and order events are written to the audit log",
+    "result": "FAIL",
+    "observed": "2 successful + 1 failed login added 0 audit rows. Owner cancels own order -> HTTP 500; order status stays PAID; audit_log rows total: 0. Every audit insert fails (column actor_user_id does not exist), which rolls back the whole action."
+  },
+  {
+    "id": "NF-REL-08",
+    "area": "Reliability",
+    "title": "Server log after a failed checkout (context present, no secrets)",
+    "result": "PASS",
+    "observed": "Log contains traceback with error type: True; payment token present: False; any password present: False. Log has no user id or correlation id for the failure (context is limited to method, path and status)."
+  },
+  {
+    "id": "NF-REL-09",
+    "area": "Reliability",
+    "title": "Back up the database, delete it, restore it, check data and referential integrity",
+    "result": "FAIL",
+    "observed": "Restore with SQLite backup API: row counts {'users': 6, 'products': 5, 'inventory': 10, 'orders': 1, 'order_items': 1, 'allocations': 1}; integrity_check = ok. Only 1 of 20 tables declare foreign keys, so an order_item pointing at order 99999 / product 99999 was accepted: True. No backup/restore procedure is documented (README only says to delete app.db)."
+  },
+  {
+    "id": "NF-REL-10",
+    "area": "Reliability",
+    "title": "Restart the app the way README says (python app.py) and check data survives",
+    "result": "FAIL",
+    "observed": "Before restart: 1 cart item(s), inventory row 1 on_hand 77. After restart: 0 cart items, on_hand 3. app.py calls init_db() on every start, which drops and re-seeds all 20 tables."
+  }
+]

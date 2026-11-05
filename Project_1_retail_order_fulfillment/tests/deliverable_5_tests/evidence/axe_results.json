@@ -1,0 +1,293 @@
+{
+  "scan": {
+    "Login": [
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "nodes": 1,
+        "targets": [
+          "html"
+        ]
+      }
+    ],
+    "Catalog (logged out)": [
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "help": "Heading levels should only increase by one",
+        "nodes": 1,
+        "targets": [
+          ".card:nth-child(1) > h3"
+        ]
+      },
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "nodes": 1,
+        "targets": [
+          "html"
+        ]
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "help": "Select element must have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "select"
+        ]
+      }
+    ],
+    "Catalog (logged in)": [
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "help": "Heading levels should only increase by one",
+        "nodes": 1,
+        "targets": [
+          ".card:nth-child(1) > h3"
+        ]
+      },
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "nodes": 1,
+        "targets": [
+          "html"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 5,
+        "targets": [
+          "form[action=\"/cart/add/3\"] > input[type=\"number\"][name=\"qty\"][value=\"1\"]",
+          "form[action=\"/cart/add/4\"] > input[type=\"number\"][name=\"qty\"][value=\"1\"]",
+          "form[action=\"/cart/add/5\"] > input[type=\"number\"][name=\"qty\"][value=\"1\"]",
+          "form[action=\"/cart/add/2\"] > input[type=\"number\"][name=\"qty\"][value=\"1\"]",
+          "form[action=\"/cart/add/1\"] > input[type=\"number\"][name=\"qty\"][value=\"1\"]"
+        ]
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "help": "Select element must have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "select"
+        ]
+      }
+    ],
+    "Product detail": [
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "help": "Heading levels should only increase by one",
+        "nodes": 1,
+        "targets": [
+          "h3"
+        ]
+      },
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "nodes": 1,
+        "targets": [
+          "html"
+        ]
+      }
+    ],
+    "Cart": [
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "help": "Heading levels should only increase by one",
+        "nodes": 1,
+        "targets": [
+          "h3"
+        ]
+      },
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "nodes": 1,
+        "targets": [
+          "html"
+        ]
+      }
+    ],
+    "My Orders": [
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "nodes": 1,
+        "targets": [
+          "html"
+        ]
+      }
+    ],
+    "Order detail": [
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "nodes": 1,
+        "targets": [
+          "html"
+        ]
+      }
+    ],
+    "Operations": [
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "nodes": 1,
+        "targets": [
+          "html"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 1,
+        "targets": [
+          "input"
+        ]
+      }
+    ],
+    "Inventory": [
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "nodes": 1,
+        "targets": [
+          "html"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 10,
+        "targets": [
+          "form[action=\"/inventory/6/adjust\"] > input[name=\"delta\"][type=\"number\"][value=\"0\"]",
+          "form[action=\"/inventory/8/adjust\"] > input[name=\"delta\"][type=\"number\"][value=\"0\"]",
+          "form[action=\"/inventory/2/adjust\"] > input[name=\"delta\"][type=\"number\"][value=\"0\"]",
+          "form[action=\"/inventory/4/adjust\"] > input[name=\"delta\"][type=\"number\"][value=\"0\"]",
+          "form[action=\"/inventory/10/adjust\"] > input[name=\"delta\"][type=\"number\"][value=\"0\"]",
+          "form[action=\"/inventory/5/adjust\"] > input[name=\"delta\"][type=\"number\"][value=\"0\"]"
+        ]
+      }
+    ],
+    "Returns": [
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "nodes": 1,
+        "targets": [
+          "html"
+        ]
+      },
+      {
+        "id": "select-name",
+        "impact": "critical",
+        "help": "Select element must have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "select"
+        ]
+      }
+    ]
+  },
+  "by_rule": {
+    "html-has-lang": {
+      "help": "<html> element must have a lang attribute",
+      "impact": "serious",
+      "pages": [
+        "Login",
+        "Catalog (logged out)",
+        "Catalog (logged in)",
+        "Product detail",
+        "Cart",
+        "My Orders",
+        "Order detail",
+        "Operations",
+        "Inventory",
+        "Returns"
+      ],
+      "nodes": 10,
+      "examples": [
+        "html",
+        "html",
+        "html",
+        "html",
+        "html",
+        "html",
+        "html",
+        "html",
+        "html",
+        "html"
+      ]
+    },
+    "heading-order": {
+      "help": "Heading levels should only increase by one",
+      "impact": "moderate",
+      "pages": [
+        "Catalog (logged out)",
+        "Catalog (logged in)",
+        "Product detail",
+        "Cart"
+      ],
+      "nodes": 4,
+      "examples": [
+        ".card:nth-child(1) > h3",
+        ".card:nth-child(1) > h3",
+        "h3",
+        "h3"
+      ]
+    },
+    "select-name": {
+      "help": "Select element must have an accessible name",
+      "impact": "critical",
+      "pages": [
+        "Catalog (logged out)",
+        "Catalog (logged in)",
+        "Returns"
+      ],
+      "nodes": 3,
+      "examples": [
+        "select",
+        "select",
+        "select"
+      ]
+    },
+    "label": {
+      "help": "Form elements must have labels",
+      "impact": "critical",
+      "pages": [
+        "Catalog (logged in)",
+        "Operations",
+        "Inventory"
+      ],
+      "nodes": 16,
+      "examples": [
+        "form[action=\"/cart/add/3\"] > input[type=\"number\"][name=\"qty\"][value=\"1\"]",
+        "form[action=\"/cart/add/4\"] > input[type=\"number\"][name=\"qty\"][value=\"1\"]",
+        "input",
+        "form[action=\"/inventory/6/adjust\"] > input[name=\"delta\"][type=\"number\"][value=\"0\"]",
+        "form[action=\"/inventory/8/adjust\"] > input[name=\"delta\"][type=\"number\"][value=\"0\"]"
+      ]
+    }
+  }
+}

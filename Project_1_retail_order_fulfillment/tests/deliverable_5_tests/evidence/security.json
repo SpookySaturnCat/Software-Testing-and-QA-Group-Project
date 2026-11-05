@@ -1,0 +1,123 @@
+[
+  {
+    "id": "NF-SEC-01",
+    "area": "Security",
+    "title": "Customer B opens Customer A's order page",
+    "result": "FAIL",
+    "observed": "jamie GET /orders/1 (owned by alex) -> HTTP 200; page shows order FX and total $60.48: True"
+  },
+  {
+    "id": "NF-SEC-02",
+    "area": "Security",
+    "title": "Customer B reads Customer A's order through the JSON API",
+    "result": "FAIL",
+    "observed": "jamie GET /api/orders/1 -> HTTP 200; body user_id=1"
+  },
+  {
+    "id": "NF-SEC-03",
+    "area": "Security",
+    "title": "Customer B changes the quantity in Customer A's cart",
+    "result": "FAIL",
+    "observed": "jamie POST /cart/item/1 qty=7 -> HTTP 302; alex's qty 1 -> 7"
+  },
+  {
+    "id": "NF-SEC-04",
+    "area": "Security",
+    "title": "Customer B cancels Customer A's order",
+    "result": "FAIL",
+    "observed": "jamie POST /orders/1/cancel -> HTTP 500 (expected 403). The request was not refused; it ran until the audit-log write crashed (D-2)."
+  },
+  {
+    "id": "NF-SEC-05",
+    "area": "Security",
+    "title": "Lower-privilege roles call staff/admin routes directly by URL",
+    "result": "PASS",
+    "observed": "alex GET /admin/dashboard -> 403; alex GET /inventory -> 403; alex GET /ops/orders -> 403; alex GET /support/returns -> 403; alex GET /api/admin/reconciliation -> 403; alex POST /inventory/1/adjust -> 403; alex POST /ops/orders/1/ship -> 403; support POST /ops/allocation/1/status -> 403; fulfill POST /inventory/1/adjust -> 403; inventory GET /support/returns -> 403; fulfill GET /admin/dashboard -> 403"
+  },
+  {
+    "id": "NF-SEC-06",
+    "area": "Security",
+    "title": "Logged-out user opens protected pages and APIs",
+    "result": "PASS",
+    "observed": "/cart -> 302 /login; /orders -> 302 /login; /orders/1 -> 302 /login; /ops/orders -> 302 /login; /inventory -> 302 /login; /admin/dashboard -> 302 /login; /api/orders/1 -> 302 /login; /api/admin/reconciliation -> 302 /login"
+  },
+  {
+    "id": "NF-SEC-07",
+    "area": "Security",
+    "title": "Password storage format",
+    "result": "FAIL",
+    "observed": "users.password values: alex@example.com=student, jamie@example.com=student, fulfill@example.com=staff, inventory@example.com=inventory, support@example.com=support, admin@example.com=admin"
+  },
+  {
+    "id": "NF-SEC-08",
+    "area": "Security",
+    "title": "Deactivated account tries to log in",
+    "result": "PASS",
+    "observed": "HTTP 200; 'Invalid credentials' shown: True; no session issued: True"
+  },
+  {
+    "id": "NF-SEC-09",
+    "area": "Security",
+    "title": "50 wrong passwords, then the right one (lockout / rate limit)",
+    "result": "FAIL",
+    "observed": "50 failed attempts all returned {200}; attempt 51 with correct password -> HTTP 302 (logged in). No lockout, delay or CAPTCHA."
+  },
+  {
+    "id": "NF-SEC-10",
+    "area": "Security",
+    "title": "SQL injection in login and catalog search/category",
+    "result": "PASS",
+    "observed": "login email \"alex@example.com' --\" -> 200 (rejected); login \"' OR '1'='1\" -> 200 (rejected); search q=\"' OR 1=1 --\" -> 200, 0 products; category injection -> 200, 0 products"
+  },
+  {
+    "id": "NF-SEC-11",
+    "area": "Security",
+    "title": "Script tag typed into catalog search (reflected XSS)",
+    "result": "PASS",
+    "observed": "raw <script> present in page: False; escaped form present: True"
+  },
+  {
+    "id": "NF-SEC-12",
+    "area": "Security",
+    "title": "Forged cross-site POST using a logged-in customer's cookie (CSRF)",
+    "result": "FAIL",
+    "observed": "POST from Origin http://evil.example -> HTTP 302; cart qty 7 -> 40. Templates contain 10 <form> tags and 0 CSRF tokens. Logout is a GET link (/logout)."
+  },
+  {
+    "id": "NF-SEC-13",
+    "area": "Security",
+    "title": "Session cookie security attributes",
+    "result": "FAIL",
+    "observed": "Set-Cookie: session=<value>; HttpOnly; Path=/  -> HttpOnly: True, Secure: False, SameSite: False"
+  },
+  {
+    "id": "NF-SEC-14",
+    "area": "Security",
+    "title": "Session cookie copied before logout is reused after logout",
+    "result": "FAIL",
+    "observed": "GET /cart with the pre-logout cookie -> HTTP 200 (still logged in as Alex). Sessions are signed client-side cookies; logout cannot revoke them."
+  },
+  {
+    "id": "NF-SEC-15",
+    "area": "Security",
+    "title": "Forge an administrator session with the hard-coded secret key",
+    "result": "FAIL",
+    "observed": "secret_key in app.py = 'qa-course-secret'. Cookie signed offline with role=admin, never logged in: /api/admin/reconciliation -> 200, /inventory -> 200 ('Forged' in nav: True)",
+    "figure": "forged_admin"
+  },
+  {
+    "id": "NF-SEC-16",
+    "area": "Security",
+    "title": "Allocation status form redirects to whatever Referer header is sent",
+    "result": "FAIL",
+    "observed": "POST /ops/allocation/1/status (status=PACKED_BACKWARDS, rejected) with Referer http://evil.example/phish -> HTTP 302 Location: http://evil.example/phish"
+  },
+  {
+    "id": "NF-SEC-17",
+    "area": "Security",
+    "title": "Error page content when checkout fails (stack trace / database disclosure)",
+    "result": "FAIL",
+    "observed": "Started with app.py's own start code, as README says (python app.py, debug=True): HTTP 500, page contains ['Traceback', 'sqlite3.OperationalError', 'gateway_ref', 'INSERT INTO payments', 'app.py', 'Werkzeug Debugger']. Same failure without debug: HTTP 500, plain 'Internal Server Error' page.",
+    "figure": "debug_500"
+  }
+]
