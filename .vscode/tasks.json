@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup: create Python environment (first time only)",
+      "type": "shell",
+      "command": "PY=$(command -v python3.13 || command -v python3) && \"$PY\" -m venv ../.venv && ../.venv/bin/python -m pip install --upgrade pip -q && ../.venv/bin/python -m pip install -r requirements.txt pytest-cov requests playwright && ../.venv/bin/python -m playwright install chromium && echo 'Setup complete. Reload the window (Cmd+Shift+P > Developer: Reload Window).'",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Reset app data (fresh sample database)",
+      "type": "shell",
+      "command": "rm -f app.db && echo 'app.db deleted. Fresh sample data is created on the next page load.'",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Save D4 test evidence (results + coverage)",
+      "type": "process",
+      "command": "${workspaceFolder}/../.venv/bin/python",
+      "args": ["tests/save_evidence.py", "d4"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Save D5 test evidence (all scripts + screenshots)",
+      "type": "process",
+      "command": "${workspaceFolder}/../.venv/bin/python",
+      "args": ["tests/save_evidence.py", "d5"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

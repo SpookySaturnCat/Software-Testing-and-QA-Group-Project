@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run ShopRight",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/../.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "module": "flask",
+      "args": ["--app", "app", "run", "--port", "5001", "--no-debugger", "--no-reload"],
+      "env": { "FLASK_DEBUG": "1" },
+      "jinja": true,
+      "justMyCode": true,
+      "serverReadyAction": {
+        "pattern": "Running on (https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}

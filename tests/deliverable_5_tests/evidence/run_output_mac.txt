@@ -1,0 +1,112 @@
+
+===== nf_security.py =====
+[FAIL   ] NF-SEC-01    Customer B opens Customer A's order page
+           jamie GET /orders/1 (owned by alex) -> HTTP 200; page shows order FX and total $60.48: True
+[FAIL   ] NF-SEC-02    Customer B reads Customer A's order through the JSON API
+           jamie GET /api/orders/1 -> HTTP 200; body user_id=1
+[FAIL   ] NF-SEC-03    Customer B changes the quantity in Customer A's cart
+           jamie POST /cart/item/1 qty=7 -> HTTP 302; alex's qty 1 -> 7
+[FAIL   ] NF-SEC-04    Customer B cancels Customer A's order
+           jamie POST /orders/1/cancel -> HTTP 500 (expected 403). The request was not refused; it ran until the audit-log write crashed (D-2).
+[PASS   ] NF-SEC-05    Lower-privilege roles call staff/admin routes directly by URL
+           alex GET /admin/dashboard -> 403; alex GET /inventory -> 403; alex GET /ops/orders -> 403; alex GET /support/returns -> 403; alex GET /api/admin/reconciliation -> 403; alex POST /inventory/1/adjust -> 403; alex POST /ops/orders/1/ship -> 403; support POST /ops/allocation/1/status -> 403; fulfill POST /inventory/1/adjust -> 403; inventory GET /support/returns -> 403; fulfill GET /admin/dashboard -> 403
+[PASS   ] NF-SEC-06    Logged-out user opens protected pages and APIs
+           /cart -> 302 /login; /orders -> 302 /login; /orders/1 -> 302 /login; /ops/orders -> 302 /login; /inventory -> 302 /login; /admin/dashboard -> 302 /login; /api/orders/1 -> 302 /login; /api/admin/reconciliation -> 302 /login
+[FAIL   ] NF-SEC-07    Password storage format
+           users.password values: alex@example.com=student, jamie@example.com=student, fulfill@example.com=staff, inventory@example.com=inventory, support@example.com=support, admin@example.com=admin
+[PASS   ] NF-SEC-08    Deactivated account tries to log in
+           HTTP 200; 'Invalid credentials' shown: True; no session issued: True
+[FAIL   ] NF-SEC-09    50 wrong passwords, then the right one (lockout / rate limit)
+           50 failed attempts all returned {200}; attempt 51 with correct password -> HTTP 302 (logged in). No lockout, delay or CAPTCHA.
+[PASS   ] NF-SEC-10    SQL injection in login and catalog search/category
+           login email "alex@example.com' --" -> 200 (rejected); login "' OR '1'='1" -> 200 (rejected); search q="' OR 1=1 --" -> 200, 0 products; category injection -> 200, 0 products
+[PASS   ] NF-SEC-11    Script tag typed into catalog search (reflected XSS)
+           raw <script> present in page: False; escaped form present: True
+[FAIL   ] NF-SEC-12    Forged cross-site POST using a logged-in customer's cookie (CSRF)
+           POST from Origin http://evil.example -> HTTP 302; cart qty 7 -> 40. Templates contain 10 <form> tags and 0 CSRF tokens. Logout is a GET link (/logout).
+[FAIL   ] NF-SEC-13    Session cookie security attributes
+           Set-Cookie: session=<value>; HttpOnly; Path=/  -> HttpOnly: True, Secure: False, SameSite: False
+[FAIL   ] NF-SEC-14    Session cookie copied before logout is reused after logout
+           GET /cart with the pre-logout cookie -> HTTP 200 (still logged in as Alex). Sessions are signed client-side cookies; logout cannot revoke them.
+[FAIL   ] NF-SEC-15    Forge an administrator session with the hard-coded secret key
+           secret_key in app.py = 'qa-course-secret'. Cookie signed offline with role=admin, never logged in: /api/admin/reconciliation -> 200, /inventory -> 200 ('Forged' in nav: True)
+[FAIL   ] NF-SEC-16    Allocation status form redirects to whatever Referer header is sent
+           POST /ops/allocation/1/status (status=PACKED_BACKWARDS, rejected) with Referer http://evil.example/phish -> HTTP 302 Location: http://evil.example/phish
+[FAIL   ] NF-SEC-17    Error page content when checkout fails (stack trace / database disclosure)
+           Started with app.py's own start code, as README says (python app.py, debug=True): HTTP 500, page contains ['Traceback', 'sqlite3.OperationalError', 'gateway_ref', 'INSERT INTO payments', 'app.py', 'Werkzeug Debugger']. Same failure without debug: HTTP 500, plain 'Internal Server Error' page.
+saved /Users/tayloroneal/Documents/STQA/Project/tests/deliverable_5_tests/evidence/security.json
+
+===== nf_reliability.py =====
+[FAIL   ] NF-REL-01    Malformed input and nonexistent record IDs return a controlled response
+           9 of 11 requests returned HTTP 500: non-numeric cart quantity (/cart/add/1) -> 500; decimal cart quantity (/cart/add/1) -> 500; blank cart quantity (/cart/item/1) -> 500; non-numeric address id (/checkout) -> 500; address id that does not exist (/checkout) -> 400; non-numeric inventory delta (/inventory/1/adjust) -> 500; inventory row that does not exist (/inventory/9999/adjust) -> 500; ship an order that does not exist (/ops/orders/9999/ship) -> 500; deliver a shipment that does not exist (/ops/shipments/9999/deliver) -> 500; allocation status with no status field (/ops/allocation/1/status) -> 404; decide a return that does not exist (/support/returns/9999/decision) -> 500
+[FAIL   ] NF-REL-02    Payment gateway 'timeout' outcome
+           authorize(token='timeout') returns {'status': 'APPROVED', 'authorization_id': 'TIMEOUT-FALLBACK'}; checkout only rejects status 'DECLINED', so a timed-out authorization would create a PAID order.
+[PASS   ] NF-REL-03    Payment gateway 'decline' outcome leaves no order and no stock change
+           HTTP 302 -> /cart; orders in DB: 0; keyboard on_hand 12 -> 12
+[FAIL   ] NF-REL-04    20 simultaneous 'Add to cart' clicks for the same item, 10 trials
+           Trials with lost clicks: 9 of 10; clicks lost: 103 of 200; HTTP 500s: 103; worst trial stored 2 of 20. (500s, qty stored) per trial: [(14, 6), (0, 20), (2, 18), (8, 12), (4, 16), (14, 6), (17, 3), (18, 2), (17, 3), (9, 11)]. Errors: {'sqlite3.IntegrityError: UNIQUE constraint failed: carts.user_id': 24, 'sqlite3.IntegrityError: UNIQUE constraint failed: cart_items.cart_id, cart_items.product_id': 79}
+[PASS   ] NF-REL-05    Two customers buy the last 3 keyboards at the same moment (checkout's database sequence)
+           Start: STB on_hand 3, SAV 0. Outcomes: {'B': 'order placed', 'A': 'ValueError: insufficient inventory'}. End: STB on_hand 0. SQLite's single database write lock serializes the two checkouts, so stock did not go negative. End-to-end through /checkout is blocked by D-1.
+[FAIL   ] NF-REL-06    Reconciliation API finds deliberately inconsistent records without changing them
+           Planted: PAID order with no payment, inventory with reserved > on_hand, DELIVERED order with no shipment and a total that does not equal subtotal+tax+shipping. API returned 3 issues of types ['NEGATIVE_AVAILABLE', 'PAYMENT_TOTAL']. Missed: order-total mismatch and incomplete fulfillment (FR-45). Records unchanged: True.
+[FAIL   ] NF-REL-07    Security and order events are written to the audit log
+           2 successful + 1 failed login added 0 audit rows. Owner cancels own order -> HTTP 500; order status stays PAID; audit_log rows total: 0. Every audit insert fails (column actor_user_id does not exist), which rolls back the whole action.
+[PASS   ] NF-REL-08    Server log after a failed checkout (context present, no secrets)
+           Log contains traceback with error type: True; payment token present: False; any password present: False. Log has no user id or correlation id for the failure (context is limited to method, path and status).
+[FAIL   ] NF-REL-09    Back up the database, delete it, restore it, check data and referential integrity
+           Restore with SQLite backup API: row counts {'users': 6, 'products': 5, 'inventory': 10, 'orders': 1, 'order_items': 1, 'allocations': 1}; integrity_check = ok. Only 1 of 20 tables declare foreign keys, so an order_item pointing at order 99999 / product 99999 was accepted: True. No backup/restore procedure is documented (README only says to delete app.db).
+[FAIL   ] NF-REL-10    Restart the app the way README says (python app.py) and check data survives
+           Before restart: 1 cart item(s), inventory row 1 on_hand 77. After restart: 0 cart items, on_hand 3. app.py calls init_db() on every start, which drops and re-seeds all 20 tables.
+[FAIL   ] NF-REL-11    JSON API error responses use documented status codes and a code + message error object
+           unknown product, anonymous (/api/products/9999/availability) -> HTTP 404 (expected 404), {"error":"not found"} [JSON: True, code: False, message: False]; non-numeric product id, anonymous (/api/products/abc/availability) -> HTTP 404 (expected 404), text/html page [JSON: False, code: False, message: False]; unknown order, logged in (/api/orders/9999) -> HTTP 404 (expected 404), {"error":"not found"} [JSON: True, code: False, message: False]; order API, logged out (/api/orders/1) -> HTTP 302 (expected 401), text/html page [JSON: False, code: False, message: False]; reconciliation API, customer (/api/admin/reconciliation) -> HTTP 403 (expected 403), text/html page [JSON: False, code: False, message: False]. Neither the SRS nor the README documents the APIs' status codes.
+saved /Users/tayloroneal/Documents/STQA/Project/tests/deliverable_5_tests/evidence/reliability.json
+
+===== nf_race_cart.py =====
+TRIALS (500s, qty stored of 20): [(19, 1), (9, 11), (14, 6), (9, 11), (18, 2), (9, 11), (5, 15), (14, 6), (9, 11), (9, 11)]
+ERRORS: {'sqlite3.IntegrityError: UNIQUE constraint failed: carts.user_id': 20, 'sqlite3.IntegrityError: UNIQUE constraint failed: cart_items.cart_id, cart_items.product_id': 95}
+
+===== nf_performance.py =====
+[PASS   ] NF-PERF-01   Single user, 200 sequential requests to each of 6 pages (1,200 total)
+           Catalog: p50 1.0 ms, p95 1.1 ms, max 1.2 ms; Product detail: p50 0.9 ms, p95 1.0 ms, max 1.2 ms; Login page: p50 0.7 ms, p95 0.8 ms, max 0.8 ms; Availability API: p50 0.8 ms, p95 0.9 ms, max 1.1 ms; Cart: p50 1.0 ms, p95 1.1 ms, max 3.0 ms; My Orders: p50 0.9 ms, p95 1.1 ms, max 1.3 ms
+[PASS   ] NF-PERF-02   10 concurrent users, 1200 mixed page requests
+           p50 8.0 ms, p95 12.3 ms, max 19.6 ms; 100.0% under 2.0 s; errors 0; throughput 1301.6 req/s over 0.9 s
+[PASS   ] NF-PERF-03   25 concurrent users, 2500 mixed page requests
+           p50 19.4 ms, p95 24.8 ms, max 33.2 ms; 100.0% under 2.0 s; errors 0; throughput 1298.9 req/s over 1.9 s
+[PASS   ] NF-PERF-04   Same pages with a 5,005-product catalog (10,010 inventory rows), 100 requests each
+           Catalog (all): p95 7.3 ms; Search 'Bulk Item 04': p95 6.0 ms; Category filter: p95 6.0 ms; Product detail: p95 1.6 ms; Availability API: p95 1.4 ms. Catalog page lists 100 of 5,005 products (12 KB) with no way to reach the rest (no pagination, FR-02).
+[PASS   ] NF-PERF-05   Write path: 200 sequential 'Add to cart' requests
+           p50 1.5 ms, p95 1.6 ms, max 2.5 ms
+saved /Users/tayloroneal/Documents/STQA/Project/tests/deliverable_5_tests/evidence/performance.json
+
+===== nf_accessibility_usability.py =====
+[FAIL   ] NF-ACC-01    axe-core WCAG 2.1 A/AA scan of 10 pages
+           4 rule(s) violated, 33 elements total: label [critical] - Form elements must have labels - 16 elements on 3 pages; html-has-lang [serious] - <html> element must have a lang attribute - 10 elements on 10 pages; heading-order [moderate] - Heading levels should only increase by one - 4 elements on 4 pages; select-name [critical] - Select element must have an accessible name - 3 elements on 3 pages
+[FAIL   ] NF-ACC-02    Every form field has a programmatically associated label
+           Unlabelled fields (placeholder only or nothing): Login: ['email', 'password']; Catalog: ['category', 'q', 'qty']; Cart: ['idempotency_key', 'payment_token', 'promos', 'qty']; Order detail: ['qty_1', 'reason']; Inventory: ['delta', 'reason']. Labelled correctly: cart Address and Shipping selects.
+[PASS   ] NF-ACC-03    Keyboard only: log in, add an item, choose shipping, press Place order
+           Tab x3 -> email field | Tab -> password, Enter -> logged in | Tab x10 -> first 'Add to cart' button | Enter -> /cart | Tab x8 -> Shipping select | pressed e -> Shipping = EXPEDITED | Tab x4 -> 'Place order' button | Enter -> HTTP response page: 500 Internal Server Error. Focus outline styles seen while tabbing: ['auto', 'none']. Every control in the flow was reachable and operable without a mouse; the order itself then fails (D-1).
+[FAIL   ] NF-ACC-04    Order status shown as text, page language and page titles
+           Order status is written out ('Status: PAID') - not colour-only (pass). Page titles present: {'/': 'Catalog | ShopRight 2.0 - Retail & Fulfillment', '/cart': 'Cart | ShopRight 2.0 - Retail & Fulfillment', '/orders': 'Orders | ShopRight 2.0 - Retail & Fulfillment', '/orders/1': 'FX-001 | ShopRight 2.0 - Retail & Fulfillment'} (pass). <html lang> attribute: '' (missing - screen readers cannot pick the right voice/pronunciation).
+[FAIL   ] NF-ACC-05    Pages at 320 px wide (WCAG 1.4.10 reflow, = 400% zoom)
+           Horizontal scrolling required on: Cart (356px content in 320px screen); Inventory (554px content in 320px screen); Operations (467px content in 320px screen). Fits: Catalog, Order detail
+[FAIL   ] NF-USE-01    Wrong password: message shown and email kept
+           Message 'Invalid credentials' shown: True. Email field after the error: '' (cleared - user must retype a valid value).
+[FAIL   ] NF-USE-02    Catalog search with no matches
+           Page text below the search form: '(empty)' - no 'no results' message.
+[FAIL   ] NF-USE-03    Quantity fields stop impossible values before submit
+           Catalog quantity field min = 1 (browser blocks 0 and negatives). Cart quantity field min = [None] (no limit, no max) - negative quantities submit without any message (see D4 TC-08).
+[FAIL   ] NF-USE-04    Rejected allocation status change tells the user
+           Invalid status submitted -> redirected back to /ops/orders with 0 messages. Status silently unchanged.
+[FAIL   ] NF-USE-05    Staff account (no address) presses Place order
+           Result page: 'Bad Request
+
+The browser (or proxy) sent a request that this server could not understand.'. Navigation bar present: False. Message does not say which field is wrong or how to fix it.
+[FAIL   ] NF-USE-06    What the user sees when a server error happens (production mode)
+           Page shows only: 'Internal Server Error The server encountered an internal error and was unable to complete your request. Either the serve'. Navigation bar present: False; no link back, no explanation, entered values lost.
+[PASS   ] NF-COMP-01   Python versions
+           Python 3.13.3 (macOS): app starts, all pages above served, starter suite: '5 passed in 0.05s'. Python 3.10.12 (Linux, run 10/28): starter suite 5 passed. Python 3.14.7 (macOS, D4 environment): app ran. Note: datetime.utcnow() used in app.py/domain.py is deprecated since Python 3.12; it still works but is scheduled for removal.
+[FAIL   ] NF-COMP-02   Browsers and phone-sized screen
+           Chromium 156.0.8078.4: repeated D4's Firefox 158 checks - search 'hoodie' -> ['Campus Hoodie']; Place order -> '500 Internal Server Error'; Admin page -> HTTP 500; inventory -5 -> '500 Internal Server Error'; logout -> nav shows 'ShopRightLogin'. Same results as Firefox. iPhone 13 emulation: no <meta name=viewport>, so the page is laid out 980 px wide and shrunk to fit the 390 px screen (text appears tiny; user must pinch-zoom). Safari/WebKit not tested.
+saved /Users/tayloroneal/Documents/STQA/Project/tests/deliverable_5_tests/evidence/a11y_usability_compat.json
+
+===== nf_shot_forged.py =====

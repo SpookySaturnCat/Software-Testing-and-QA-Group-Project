@@ -1,0 +1,228 @@
+[
+  {
+    "id": "NF-ACC-01",
+    "area": "Accessibility",
+    "title": "axe-core WCAG 2.1 A/AA scan of 10 pages",
+    "result": "FAIL",
+    "observed": "4 rule(s) violated, 33 elements total: label [critical] - Form elements must have labels - 16 elements on 3 pages; html-has-lang [serious] - <html> element must have a lang attribute - 10 elements on 10 pages; heading-order [moderate] - Heading levels should only increase by one - 4 elements on 4 pages; select-name [critical] - Select element must have an accessible name - 3 elements on 3 pages",
+    "data": {
+      "html-has-lang": {
+        "help": "<html> element must have a lang attribute",
+        "impact": "serious",
+        "pages": [
+          "Login",
+          "Catalog (logged out)",
+          "Catalog (logged in)",
+          "Product detail",
+          "Cart",
+          "My Orders",
+          "Order detail",
+          "Operations",
+          "Inventory",
+          "Returns"
+        ],
+        "nodes": 10,
+        "examples": [
+          "html",
+          "html",
+          "html",
+          "html",
+          "html",
+          "html",
+          "html",
+          "html",
+          "html",
+          "html"
+        ]
+      },
+      "heading-order": {
+        "help": "Heading levels should only increase by one",
+        "impact": "moderate",
+        "pages": [
+          "Catalog (logged out)",
+          "Catalog (logged in)",
+          "Product detail",
+          "Cart"
+        ],
+        "nodes": 4,
+        "examples": [
+          ".card:nth-child(1) > h3",
+          ".card:nth-child(1) > h3",
+          "h3",
+          "h3"
+        ]
+      },
+      "select-name": {
+        "help": "Select element must have an accessible name",
+        "impact": "critical",
+        "pages": [
+          "Catalog (logged out)",
+          "Catalog (logged in)",
+          "Returns"
+        ],
+        "nodes": 3,
+        "examples": [
+          "select",
+          "select",
+          "select"
+        ]
+      },
+      "label": {
+        "help": "Form elements must have labels",
+        "impact": "critical",
+        "pages": [
+          "Catalog (logged in)",
+          "Operations",
+          "Inventory"
+        ],
+        "nodes": 16,
+        "examples": [
+          "form[action=\"/cart/add/3\"] > input[type=\"number\"][name=\"qty\"][value=\"1\"]",
+          "form[action=\"/cart/add/4\"] > input[type=\"number\"][name=\"qty\"][value=\"1\"]",
+          "input",
+          "form[action=\"/inventory/6/adjust\"] > input[name=\"delta\"][type=\"number\"][value=\"0\"]",
+          "form[action=\"/inventory/8/adjust\"] > input[name=\"delta\"][type=\"number\"][value=\"0\"]"
+        ]
+      }
+    }
+  },
+  {
+    "id": "NF-ACC-02",
+    "area": "Accessibility",
+    "title": "Every form field has a programmatically associated label",
+    "result": "FAIL",
+    "observed": "Unlabelled fields (placeholder only or nothing): Login: ['email', 'password']; Catalog: ['category', 'q', 'qty']; Cart: ['idempotency_key', 'payment_token', 'promos', 'qty']; Order detail: ['qty_1', 'reason']; Inventory: ['delta', 'reason']. Labelled correctly: cart Address and Shipping selects.",
+    "data": {
+      "Login": [
+        "email",
+        "password"
+      ],
+      "Catalog": [
+        "q",
+        "category",
+        "qty",
+        "qty",
+        "qty",
+        "qty",
+        "qty"
+      ],
+      "Cart": [
+        "qty",
+        "promos",
+        "payment_token",
+        "idempotency_key"
+      ],
+      "Order detail": [
+        "reason",
+        "qty_1"
+      ],
+      "Inventory": [
+        "delta",
+        "reason"
+      ]
+    }
+  },
+  {
+    "id": "NF-ACC-03",
+    "area": "Accessibility",
+    "title": "Keyboard only: log in, add an item, choose shipping, press Place order",
+    "result": "PASS",
+    "observed": "Tab x3 -> email field | Tab -> password, Enter -> logged in | Tab x10 -> first 'Add to cart' button | Enter -> /cart | Tab x8 -> Shipping select | pressed e -> Shipping = EXPEDITED | Tab x4 -> 'Place order' button | Enter -> HTTP response page: 500 Internal Server Error. Focus outline styles seen while tabbing: ['auto', 'none']. Every control in the flow was reachable and operable without a mouse; the order itself then fails (D-1).",
+    "figure": "keyboard_place_order"
+  },
+  {
+    "id": "NF-ACC-04",
+    "area": "Accessibility",
+    "title": "Order status shown as text, page language and page titles",
+    "result": "FAIL",
+    "observed": "Order status is written out ('Status: PAID') - not colour-only (pass). Page titles present: {'/': 'Catalog | ShopRight 2.0 - Retail & Fulfillment', '/cart': 'Cart | ShopRight 2.0 - Retail & Fulfillment', '/orders': 'Orders | ShopRight 2.0 - Retail & Fulfillment', '/orders/1': 'FX-001 | ShopRight 2.0 - Retail & Fulfillment'} (pass). <html lang> attribute: '' (missing - screen readers cannot pick the right voice/pronunciation)."
+  },
+  {
+    "id": "NF-ACC-05",
+    "area": "Accessibility",
+    "title": "Pages at 320 px wide (WCAG 1.4.10 reflow, = 400% zoom)",
+    "result": "FAIL",
+    "observed": "Horizontal scrolling required on: Cart (356px content in 320px screen); Inventory (554px content in 320px screen); Operations (467px content in 320px screen). Fits: Catalog, Order detail",
+    "figure": "reflow_320_inventory",
+    "data": {
+      "Catalog": [
+        320,
+        320
+      ],
+      "Cart": [
+        356,
+        320
+      ],
+      "Inventory": [
+        554,
+        320
+      ],
+      "Operations": [
+        467,
+        320
+      ],
+      "Order detail": [
+        320,
+        320
+      ]
+    }
+  },
+  {
+    "id": "NF-USE-01",
+    "area": "Usability",
+    "title": "Wrong password: message shown and email kept",
+    "result": "FAIL",
+    "observed": "Message 'Invalid credentials' shown: True. Email field after the error: '' (cleared - user must retype a valid value)."
+  },
+  {
+    "id": "NF-USE-02",
+    "area": "Usability",
+    "title": "Catalog search with no matches",
+    "result": "FAIL",
+    "observed": "Page text below the search form: '(empty)' - no 'no results' message."
+  },
+  {
+    "id": "NF-USE-03",
+    "area": "Usability",
+    "title": "Quantity fields stop impossible values before submit",
+    "result": "FAIL",
+    "observed": "Catalog quantity field min = 1 (browser blocks 0 and negatives). Cart quantity field min = [None] (no limit, no max) - negative quantities submit without any message (see D4 TC-08)."
+  },
+  {
+    "id": "NF-USE-04",
+    "area": "Usability",
+    "title": "Rejected allocation status change tells the user",
+    "result": "FAIL",
+    "observed": "Invalid status submitted -> redirected back to /ops/orders with 0 messages. Status silently unchanged."
+  },
+  {
+    "id": "NF-USE-05",
+    "area": "Usability",
+    "title": "Staff account (no address) presses Place order",
+    "result": "FAIL",
+    "observed": "Result page: 'Bad Request\n\nThe browser (or proxy) sent a request that this server could not understand.'. Navigation bar present: False. Message does not say which field is wrong or how to fix it.",
+    "figure": "staff_checkout_400"
+  },
+  {
+    "id": "NF-USE-06",
+    "area": "Usability",
+    "title": "What the user sees when a server error happens (production mode)",
+    "result": "FAIL",
+    "observed": "Page shows only: 'Internal Server Error The server encountered an internal error and was unable to complete your request. Either the serve'. Navigation bar present: False; no link back, no explanation, entered values lost."
+  },
+  {
+    "id": "NF-COMP-01",
+    "area": "Compatibility",
+    "title": "Python versions",
+    "result": "PASS",
+    "observed": "Python 3.13.3 (macOS): app starts, all pages above served, starter suite: '5 passed in 0.07s'. Python 3.10.12 (Linux, run 10/28): starter suite 5 passed. Python 3.14.7 (macOS, D4 environment): app ran. Note: datetime.utcnow() used in app.py/domain.py is deprecated since Python 3.12; it still works but is scheduled for removal."
+  },
+  {
+    "id": "NF-COMP-02",
+    "area": "Compatibility",
+    "title": "Browsers and phone-sized screen",
+    "result": "FAIL",
+    "observed": "Chromium 156.0.8078.4: repeated D4's Firefox 158 checks - search 'hoodie' -> ['Campus Hoodie']; Place order -> '500 Internal Server Error'; Admin page -> HTTP 500; inventory -5 -> '500 Internal Server Error'; logout -> nav shows 'ShopRightLogin'. Same results as Firefox. iPhone 13 emulation: no <meta name=viewport>, so the page is laid out 980 px wide and shrunk to fit the 390 px screen (text appears tiny; user must pinch-zoom). Safari/WebKit not tested.",
+    "figure": "phone_catalog"
+  }
+]

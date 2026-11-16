@@ -1,0 +1,163 @@
+[
+  {
+    "id": "NF-PERF-01",
+    "area": "Performance",
+    "title": "Single user, 200 sequential requests to each of 6 pages (1,200 total)",
+    "result": "PASS",
+    "observed": "Catalog: p50 1.2 ms, p95 1.4 ms, max 1.5 ms; Product detail: p50 1.1 ms, p95 1.2 ms, max 1.4 ms; Login page: p50 0.8 ms, p95 0.9 ms, max 1.0 ms; Availability API: p50 1.0 ms, p95 1.1 ms, max 1.4 ms; Cart: p50 1.2 ms, p95 1.4 ms, max 2.6 ms; My Orders: p50 1.1 ms, p95 1.3 ms, max 1.4 ms",
+    "data": {
+      "Catalog": {
+        "n": 200,
+        "p50": 1.2,
+        "p95": 1.4,
+        "max": 1.5,
+        "under_2s": 100.0,
+        "codes": [
+          200
+        ]
+      },
+      "Product detail": {
+        "n": 200,
+        "p50": 1.1,
+        "p95": 1.2,
+        "max": 1.4,
+        "under_2s": 100.0,
+        "codes": [
+          200
+        ]
+      },
+      "Login page": {
+        "n": 200,
+        "p50": 0.8,
+        "p95": 0.9,
+        "max": 1.0,
+        "under_2s": 100.0,
+        "codes": [
+          200
+        ]
+      },
+      "Availability API": {
+        "n": 200,
+        "p50": 1.0,
+        "p95": 1.1,
+        "max": 1.4,
+        "under_2s": 100.0,
+        "codes": [
+          200
+        ]
+      },
+      "Cart": {
+        "n": 200,
+        "p50": 1.2,
+        "p95": 1.4,
+        "max": 2.6,
+        "under_2s": 100.0,
+        "codes": [
+          200
+        ]
+      },
+      "My Orders": {
+        "n": 200,
+        "p50": 1.1,
+        "p95": 1.3,
+        "max": 1.4,
+        "under_2s": 100.0,
+        "codes": [
+          200
+        ]
+      }
+    }
+  },
+  {
+    "id": "NF-PERF-02",
+    "area": "Performance",
+    "title": "10 concurrent users, 1200 mixed page requests",
+    "result": "PASS",
+    "observed": "p50 8.1 ms, p95 12.7 ms, max 19.6 ms; 100.0% under 2.0 s; errors 0; throughput 1269.3 req/s over 0.9 s",
+    "data": {
+      "n": 1200,
+      "p50": 8.1,
+      "p95": 12.7,
+      "max": 19.6,
+      "under_2s": 100.0,
+      "errors": 0,
+      "throughput": 1269.3,
+      "seconds": 0.9
+    }
+  },
+  {
+    "id": "NF-PERF-03",
+    "area": "Performance",
+    "title": "25 concurrent users, 2500 mixed page requests",
+    "result": "PASS",
+    "observed": "p50 20.4 ms, p95 26.0 ms, max 37.1 ms; 100.0% under 2.0 s; errors 0; throughput 1239.4 req/s over 2.0 s",
+    "data": {
+      "n": 2500,
+      "p50": 20.4,
+      "p95": 26.0,
+      "max": 37.1,
+      "under_2s": 100.0,
+      "errors": 0,
+      "throughput": 1239.4,
+      "seconds": 2.0
+    }
+  },
+  {
+    "id": "NF-PERF-04",
+    "area": "Performance",
+    "title": "Same pages with a 5,005-product catalog (10,010 inventory rows), 100 requests each",
+    "result": "PASS",
+    "observed": "Catalog (all): p95 8.4 ms; Search 'Bulk Item 04': p95 7.0 ms; Category filter: p95 6.9 ms; Product detail: p95 1.7 ms; Availability API: p95 1.6 ms. Catalog page lists 100 of 5,005 products (12 KB) with no way to reach the rest (no pagination, FR-02).",
+    "data": {
+      "Catalog (all)": {
+        "n": 100,
+        "p50": 7.8,
+        "p95": 8.4,
+        "max": 8.5,
+        "under_2s": 100.0
+      },
+      "Search 'Bulk Item 04'": {
+        "n": 100,
+        "p50": 6.5,
+        "p95": 7.0,
+        "max": 7.2,
+        "under_2s": 100.0
+      },
+      "Category filter": {
+        "n": 100,
+        "p50": 6.5,
+        "p95": 6.9,
+        "max": 7.1,
+        "under_2s": 100.0
+      },
+      "Product detail": {
+        "n": 100,
+        "p50": 1.5,
+        "p95": 1.7,
+        "max": 1.9,
+        "under_2s": 100.0
+      },
+      "Availability API": {
+        "n": 100,
+        "p50": 1.4,
+        "p95": 1.6,
+        "max": 1.8,
+        "under_2s": 100.0
+      }
+    }
+  },
+  {
+    "id": "NF-PERF-05",
+    "area": "Performance",
+    "title": "Write path: 200 sequential 'Add to cart' requests",
+    "result": "PASS",
+    "observed": "p50 1.7 ms, p95 1.9 ms, max 3.4 ms",
+    "data": {
+      "n": 200,
+      "p50": 1.7,
+      "p95": 1.9,
+      "max": 3.4,
+      "under_2s": 100.0
+    }
+  }
+]

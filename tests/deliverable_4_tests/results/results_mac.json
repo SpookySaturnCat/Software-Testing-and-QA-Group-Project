@@ -1,0 +1,1804 @@
+[
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_single_warehouse_fill",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-19",
+      "TC-CF-01"
+    ],
+    "doc": "STB 10, order 2: both units from STB.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_split_when_no_single_warehouse_can_fill",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-27",
+      "TC-CF-02"
+    ],
+    "doc": "STB 2, SAV 3, order 5: no single warehouse can fill it, so it splits 2 + 3.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_insufficient_stock_raises",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-19",
+      "TC-CF-03"
+    ],
+    "doc": "No stock anywhere, order 1: ValueError('insufficient inventory').",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_allocation_never_makes_available_negative",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-19",
+      "BR-04"
+    ],
+    "doc": "Order 12 of 12 keyboards: allowed; afterwards no warehouse has negative availability.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_prefers_single_warehouse_over_split",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-20",
+      "BR-08"
+    ],
+    "doc": "STB 3, SAV 9, order 5: all 5 from SAV (it can fill alone), not 3 + 2.",
+    "outcome": "failed",
+    "message": "AssertionError: assert [(1, 3), (2, 2)] == [(2, 5)]"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_prefers_higher_priority_warehouse",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-20",
+      "BR-08"
+    ],
+    "doc": "Both warehouses can fill 2 keyboards: SAV (priority 1) is chosen over STB (priority 2).",
+    "outcome": "failed",
+    "message": "AssertionError: assert [(1, 2)] == [(2, 2)]"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_reservation_recorded_in_reserved_column",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-19",
+      "BR-04"
+    ],
+    "doc": "Allocating 2 keyboards from SAV increases SAV's reserved quantity by 2 (on-hand unchanged until shipment).",
+    "outcome": "failed",
+    "message": "AssertionError: assert (7, 0) == (9, 2)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_orderable_quantity_never_below_zero",
+    "file": "test_allocation.py",
+    "reqs": [
+      "BR-04"
+    ],
+    "doc": "Reserved greater than on-hand: product_orderable and the availability API report 0, not negative.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_forward_transitions_allowed[RESERVED-PICKING]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-25",
+      "TC-ST-01",
+      "TC-ST-02",
+      "TC-ST-03"
+    ],
+    "doc": "Each next step in RESERVED > PICKING > PACKED > SHIPPED is allowed.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_forward_transitions_allowed[PICKING-PACKED]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-25",
+      "TC-ST-01",
+      "TC-ST-02",
+      "TC-ST-03"
+    ],
+    "doc": "Each next step in RESERVED > PICKING > PACKED > SHIPPED is allowed.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_forward_transitions_allowed[PACKED-SHIPPED]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-25",
+      "TC-ST-01",
+      "TC-ST-02",
+      "TC-ST-03"
+    ],
+    "doc": "Each next step in RESERVED > PICKING > PACKED > SHIPPED is allowed.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_reverse_and_unknown_transitions_rejected[PACKED-PICKING]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26",
+      "TC-ST-04",
+      "TC-ST-05",
+      "TC-ST-06"
+    ],
+    "doc": "Backward moves and unknown states are rejected.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_reverse_and_unknown_transitions_rejected[SHIPPED-RESERVED]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26",
+      "TC-ST-04",
+      "TC-ST-05",
+      "TC-ST-06"
+    ],
+    "doc": "Backward moves and unknown states are rejected.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_reverse_and_unknown_transitions_rejected[RESERVED-UNKNOWN_STAGE]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26",
+      "TC-ST-04",
+      "TC-ST-05",
+      "TC-ST-06"
+    ],
+    "doc": "Backward moves and unknown states are rejected.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_skipped_transitions_rejected[RESERVED-PACKED]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26"
+    ],
+    "doc": "Skipping a step (e.g. RESERVED > SHIPPED) is rejected.",
+    "outcome": "failed",
+    "message": "AssertionError: assert not True"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_skipped_transitions_rejected[RESERVED-SHIPPED]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26"
+    ],
+    "doc": "Skipping a step (e.g. RESERVED > SHIPPED) is rejected.",
+    "outcome": "failed",
+    "message": "AssertionError: assert not True"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_skipped_transitions_rejected[PICKING-SHIPPED]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26"
+    ],
+    "doc": "Skipping a step (e.g. RESERVED > SHIPPED) is rejected.",
+    "outcome": "failed",
+    "message": "AssertionError: assert not True"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_duplicate_transitions_rejected[RESERVED]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26"
+    ],
+    "doc": "Moving to the state it is already in is rejected.",
+    "outcome": "failed",
+    "message": "AssertionError: assert not True"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_duplicate_transitions_rejected[PICKING]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26"
+    ],
+    "doc": "Moving to the state it is already in is rejected.",
+    "outcome": "failed",
+    "message": "AssertionError: assert not True"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_duplicate_transitions_rejected[PACKED]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26"
+    ],
+    "doc": "Moving to the state it is already in is rejected.",
+    "outcome": "failed",
+    "message": "AssertionError: assert not True"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_duplicate_transitions_rejected[SHIPPED]",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26"
+    ],
+    "doc": "Moving to the state it is already in is rejected.",
+    "outcome": "failed",
+    "message": "AssertionError: assert not True"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_staff_advances_allocation",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-25",
+      "TC-ST-01"
+    ],
+    "doc": "Fulfillment staff move an allocation RESERVED > PICKING; the database shows PICKING.",
+    "outcome": "failed",
+    "message": "assert (500 == 302)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_route_rejects_reverse_transition",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26",
+      "TC-ST-04"
+    ],
+    "doc": "PACKED > PICKING through the route: status stays PACKED, response is controlled.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_allocation.py::test_customer_cannot_change_allocation",
+    "file": "test_allocation.py",
+    "reqs": [
+      "FR-26"
+    ],
+    "doc": "A customer posting an allocation status change gets 403.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_customer_login_nav",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-04"
+    ],
+    "doc": "Alex logs in: redirected to the catalog; nav shows Cart, My Orders, Logout (Alex Customer) and no staff links.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_admin_login_nav",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-12"
+    ],
+    "doc": "Admin nav shows Operations, Inventory, Returns, Admin and Logout (Avery Admin).",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_inventory_manager_login_nav",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-15"
+    ],
+    "doc": "Inventory manager nav shows Inventory and Logout (Indigo Inventory), not Operations/Returns/Admin.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_logout",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-05"
+    ],
+    "doc": "After logout the nav shows Login and the cart redirects to the login page.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_protected_pages_redirect_after_logout[/cart]",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-10",
+      "D4 TC-11",
+      "TC-SEC-01"
+    ],
+    "doc": "After logout, protected pages redirect to /login (the server-side part of D4 TC-10/11).",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_protected_pages_redirect_after_logout[/orders]",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-10",
+      "D4 TC-11",
+      "TC-SEC-01"
+    ],
+    "doc": "After logout, protected pages redirect to /login (the server-side part of D4 TC-10/11).",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_protected_pages_redirect_after_logout[/ops/orders]",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-10",
+      "D4 TC-11",
+      "TC-SEC-01"
+    ],
+    "doc": "After logout, protected pages redirect to /login (the server-side part of D4 TC-10/11).",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_protected_pages_redirect_after_logout[/inventory]",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-10",
+      "D4 TC-11",
+      "TC-SEC-01"
+    ],
+    "doc": "After logout, protected pages redirect to /login (the server-side part of D4 TC-10/11).",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_protected_pages_redirect_after_logout[/support/returns]",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-10",
+      "D4 TC-11",
+      "TC-SEC-01"
+    ],
+    "doc": "After logout, protected pages redirect to /login (the server-side part of D4 TC-10/11).",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_protected_pages_redirect_after_logout[/admin/dashboard]",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-10",
+      "D4 TC-11",
+      "TC-SEC-01"
+    ],
+    "doc": "After logout, protected pages redirect to /login (the server-side part of D4 TC-10/11).",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_wrong_password",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-18"
+    ],
+    "doc": "Right email, wrong password ('studet'): 'Invalid credentials', no session.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_unknown_email",
+    "file": "test_auth.py",
+    "reqs": [
+      "D4 TC-19"
+    ],
+    "doc": "Unknown email (alex@yahoo.com): 'Invalid credentials'.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_inactive_account_cannot_log_in",
+    "file": "test_auth.py",
+    "reqs": [
+      "NFR-04"
+    ],
+    "doc": "Deactivated account with correct password: 'Invalid credentials'.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_role_guards[alex-/admin/dashboard]",
+    "file": "test_auth.py",
+    "reqs": [
+      "NFR-03",
+      "TC-SEC-02"
+    ],
+    "doc": "Each role gets 403 on pages outside its role.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_role_guards[alex-/inventory]",
+    "file": "test_auth.py",
+    "reqs": [
+      "NFR-03",
+      "TC-SEC-02"
+    ],
+    "doc": "Each role gets 403 on pages outside its role.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_role_guards[alex-/ops/orders]",
+    "file": "test_auth.py",
+    "reqs": [
+      "NFR-03",
+      "TC-SEC-02"
+    ],
+    "doc": "Each role gets 403 on pages outside its role.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_role_guards[alex-/support/returns]",
+    "file": "test_auth.py",
+    "reqs": [
+      "NFR-03",
+      "TC-SEC-02"
+    ],
+    "doc": "Each role gets 403 on pages outside its role.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_role_guards[inventory-/ops/orders]",
+    "file": "test_auth.py",
+    "reqs": [
+      "NFR-03",
+      "TC-SEC-02"
+    ],
+    "doc": "Each role gets 403 on pages outside its role.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_role_guards[fulfill-/inventory]",
+    "file": "test_auth.py",
+    "reqs": [
+      "NFR-03",
+      "TC-SEC-02"
+    ],
+    "doc": "Each role gets 403 on pages outside its role.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_role_guards[support-/inventory]",
+    "file": "test_auth.py",
+    "reqs": [
+      "NFR-03",
+      "TC-SEC-02"
+    ],
+    "doc": "Each role gets 403 on pages outside its role.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_auth.py::test_role_guards[fulfill-/admin/dashboard]",
+    "file": "test_auth.py",
+    "reqs": [
+      "NFR-03",
+      "TC-SEC-02"
+    ],
+    "doc": "Each role gets 403 on pages outside its role.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_search_by_sku_fragment",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-01",
+      "D4 TC-01"
+    ],
+    "doc": "Searching '200' finds the two products whose SKU contains 200.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_search_by_name",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-01",
+      "D4 TC-02"
+    ],
+    "doc": "Searching 'hoodie' finds Campus Hoodie only.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_clearing_filter_shows_all_active_products",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-01",
+      "D4 TC-03"
+    ],
+    "doc": "The unfiltered catalog lists all 5 seeded products.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_category_filter",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-01"
+    ],
+    "doc": "Category 'apparel' shows only apparel products.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_inactive_products_hidden",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-01"
+    ],
+    "doc": "A product set inactive disappears from the catalog and its page returns 404.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_catalog_paginates_20_per_page",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-02"
+    ],
+    "doc": "With 30 active products the first catalog page shows exactly 20.",
+    "outcome": "failed",
+    "message": "assert 30 == 20"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_catalog_order_is_deterministic",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-02"
+    ],
+    "doc": "Two identical requests return products in the same order (name order).",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_product_detail_fields",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-03",
+      "BR-04"
+    ],
+    "doc": "Product page shows SKU, name, category, description, price, total available and each warehouse.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_one_cart_per_customer",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-04"
+    ],
+    "doc": "Adding two different products uses one cart.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_cart_rejects_zero_and_negative_quantity[0]",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-05",
+      "TC-BVA-03",
+      "D4 TC-08"
+    ],
+    "doc": "Updating a cart line to 0 or a negative number is refused; the line keeps quantity 1.",
+    "outcome": "failed",
+    "message": "assert 0 == 1"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_cart_rejects_zero_and_negative_quantity[-3]",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-05",
+      "TC-BVA-03",
+      "D4 TC-08"
+    ],
+    "doc": "Updating a cart line to 0 or a negative number is refused; the line keeps quantity 1.",
+    "outcome": "failed",
+    "message": "assert -3 == 1"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_cart_rejects_more_than_available",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-05",
+      "TC-BVA-04",
+      "D4 TC-06"
+    ],
+    "doc": "Adding 35 Campus Hoodies when 20 are available is refused or capped at 20.",
+    "outcome": "failed",
+    "message": "AssertionError: assert ({'qty': 35} is None or 35 <= 20)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_cart_accepts_exactly_available",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-05",
+      "TC-BVA-04"
+    ],
+    "doc": "Adding exactly the available quantity (20 hoodies) is allowed.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_cart_rejects_non_integer_quantity",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-05"
+    ],
+    "doc": "A quantity of 'abc' gets a controlled response, not a server error.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 500 < 500"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_cart_rejects_unknown_product",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-05"
+    ],
+    "doc": "Adding product 999 (does not exist) stores nothing.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 1 == 0"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_cart_subtotal",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-06",
+      "D4 TC-06"
+    ],
+    "doc": "2 keyboards ($49.99) + 1 hoodie ($42.00) shows subtotal $141.98.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_customer_can_select_saved_address",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-07"
+    ],
+    "doc": "Alex's saved Home address is offered at checkout.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_catalog_cart.py::test_customer_can_create_address",
+    "file": "test_catalog_cart.py",
+    "reqs": [
+      "FR-07",
+      "D4 TC-17"
+    ],
+    "doc": "A customer can add a delivery address (some route accepts a new address).",
+    "outcome": "failed",
+    "message": "AssertionError: no route creates an address"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_happy_path_creates_paid_order",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-15",
+      "FR-21",
+      "TC-DT-01",
+      "D4 TC-07"
+    ],
+    "doc": "Valid cart, address, payment 'ok', stock available -> one PAID order and a redirect to it.",
+    "outcome": "failed",
+    "message": "assert (500 == 302)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_order_snapshots_item_name_sku_price_qty",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-21",
+      "FR-44"
+    ],
+    "doc": "The new order item stores name, SKU, unit price and quantity.",
+    "outcome": "failed",
+    "message": "AssertionError: assert None == {'name': 'Wireless Keyboard', 'qty': 1, 'sku': 'EL-100', 'unit_price': 49.99}"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_checkout_writes_all_records_together",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-17"
+    ],
+    "doc": "A successful checkout writes order, payment, item, allocation and idempotency key, and empties the cart.",
+    "outcome": "failed",
+    "message": "AssertionError: assert {'allocations...ders': 0, ...} == {'allocations...ders': 1, ...}"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_expedited_method_saved_on_order",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-08",
+      "TC-PW-04"
+    ],
+    "doc": "EXPEDITED checkout: order shipping_method EXPEDITED and shipping 14.99.",
+    "outcome": "failed",
+    "message": "AssertionError: assert None == {'shipping': 14.99, 'shipping_method': 'EXPEDITED'}"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_promo_checkout",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-09",
+      "TC-PW-01"
+    ],
+    "doc": "SAVE10 + STANDARD on 1 keyboard ($49.99): order discount 5.00, total 55.13.",
+    "outcome": "failed",
+    "message": "AssertionError: assert None == {'discount': 5.0, 'total': 55.13}"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_promotion_redemption_recorded",
+    "file": "test_checkout.py",
+    "reqs": [
+      "BR-09"
+    ],
+    "doc": "An order that used SAVE10 records the redemption for later audit.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 0 == 1"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_declined_payment_creates_nothing",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-16",
+      "TC-DT-03",
+      "TC-PW-02"
+    ],
+    "doc": "Payment 'decline' (EXPEDITED, TAKE5): redirect to cart, no order, stock unchanged.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_timed_out_payment_creates_nothing",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-16",
+      "NFR-12",
+      "TC-PW-03"
+    ],
+    "doc": "Payment 'timeout': controlled response (no 500) and no order (D3 TC-PW-03 oracle corrected to FR-16).",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_gateway_timeout_is_not_approved",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-16",
+      "BR-05"
+    ],
+    "doc": "PaymentGateway.authorize(token='timeout') does not return APPROVED.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 'APPROVED' != 'APPROVED'"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_gateway_references_unique",
+    "file": "test_checkout.py",
+    "reqs": [
+      "BR-05"
+    ],
+    "doc": "Two successful authorizations get different references.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_order_payment_stores_gateway_reference",
+    "file": "test_checkout.py",
+    "reqs": [
+      "BR-05"
+    ],
+    "doc": "The payment row stores the gateway's authorization reference (not empty).",
+    "outcome": "failed",
+    "message": "assert (None is not None)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_insufficient_stock_rolls_back",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-17",
+      "FR-19",
+      "TC-DT-04"
+    ],
+    "doc": "Cart of 50 keyboards (12 in stock): controlled response, no order or payment, stock unchanged.",
+    "outcome": "failed",
+    "message": "assert 500 < 500"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_empty_cart_checkout",
+    "file": "test_checkout.py",
+    "reqs": [
+      "TC-DT-05"
+    ],
+    "doc": "Checkout with an empty cart: redirect back to the cart, no order.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_checkout_without_address_is_controlled",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-07",
+      "TC-DT-02",
+      "TC-SEC-04",
+      "D4 TC-17"
+    ],
+    "doc": "Staff account with no address presses Place order: redirect with a message, not a raw 400/500 page.",
+    "outcome": "failed",
+    "message": "assert (400 == 302)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_negative_quantity_cannot_be_ordered",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-05",
+      "D4 TC-08"
+    ],
+    "doc": "Cart line forced to -1 then Place order: no order is created and the response is controlled.",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_same_idempotency_key_one_order",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-18",
+      "NFR-12",
+      "TC-IDEM-01"
+    ],
+    "doc": "Submitting checkout twice with key 'k-1' creates one order; the retry redirects to the same order.",
+    "outcome": "failed",
+    "message": "AssertionError: assert (0 == 1)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_idempotency_key_scoped_per_customer",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-18"
+    ],
+    "doc": "Alex and Jamie using the same key each get their own order.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 0 == 2"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_checkout.py::test_cannot_check_out_to_someone_elses_address",
+    "file": "test_checkout.py",
+    "reqs": [
+      "FR-07"
+    ],
+    "doc": "Alex submitting Jamie's address id (2) is refused.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_domain.py::test_money_basic",
+    "file": "test_domain.py",
+    "reqs": [
+      "Starter",
+      "FR-14"
+    ],
+    "doc": "",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_domain.py::test_allocation_forward_transition",
+    "file": "test_domain.py",
+    "reqs": [
+      "Starter",
+      "FR-25",
+      "TC-ST-01"
+    ],
+    "doc": "",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_domain.py::test_reverse_transition_rejected",
+    "file": "test_domain.py",
+    "reqs": [
+      "Starter",
+      "FR-26",
+      "TC-ST-04"
+    ],
+    "doc": "",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_inventory_adjustment[inventory]",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-35",
+      "TC-SEC-03",
+      "D4 TC-14",
+      "D4 TC-16"
+    ],
+    "doc": "SAV Clearance Tee (5 on hand) adjusted by -5 with reason 'Stolen from warehouse': on hand becomes 0.",
+    "outcome": "failed",
+    "message": "assert 5 == 0"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_inventory_adjustment[admin]",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-35",
+      "TC-SEC-03",
+      "D4 TC-14",
+      "D4 TC-16"
+    ],
+    "doc": "SAV Clearance Tee (5 on hand) adjusted by -5 with reason 'Stolen from warehouse': on hand becomes 0.",
+    "outcome": "failed",
+    "message": "assert 5 == 0"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_adjustment_creates_transaction_record",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-36"
+    ],
+    "doc": "Adjusting +3 creates one inventory transaction with product, warehouse, actor, delta, reason and time.",
+    "outcome": "failed",
+    "message": "assert (None)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_adjustment_requires_reason",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-35"
+    ],
+    "doc": "Adjusting +3 with no reason is refused; on hand unchanged; controlled response.",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_adjustment_cannot_go_below_reserved",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-35"
+    ],
+    "doc": "Adjusting -10 on a row with 3 on hand is refused (on hand cannot go negative).",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_other_roles_cannot_adjust[alex]",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-35",
+      "NFR-03"
+    ],
+    "doc": "Customer, fulfillment and support accounts get 403 on an inventory adjustment.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_other_roles_cannot_adjust[fulfill]",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-35",
+      "NFR-03"
+    ],
+    "doc": "Customer, fulfillment and support accounts get 403 on an inventory adjustment.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_other_roles_cannot_adjust[support]",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-35",
+      "NFR-03"
+    ],
+    "doc": "Customer, fulfillment and support accounts get 403 on an inventory adjustment.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_support_search[order_number]",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-37"
+    ],
+    "doc": "Support searches by order number / customer email / tracking number and sees only the matching order.",
+    "outcome": "failed",
+    "message": "assert ('FX-0005' in '<!doctype html><html><head><meta charset=\"utf-8\"><title>Operations | ShopRight 2.0 - Retail &amp; Fulfillment</title><style>body{font-family:Arial;margin:0;background:#f6f7f9;color:#222}nav{background:#17223b;color:#fff;padding:12px 22px}nav a{color:#fff;margin-right:16px;text-decoration:none}.wrap{max-width:1100px;margin:24px auto;padding:0 18px}.card{background:#fff;border:"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_support_search[email]",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-37"
+    ],
+    "doc": "Support searches by order number / customer email / tracking number and sees only the matching order.",
+    "outcome": "failed",
+    "message": "assert ('FX-0007' in '<!doctype html><html><head><meta charset=\"utf-8\"><title>Operations | ShopRight 2.0 - Retail &amp; Fulfillment</title><style>body{font-family:Arial;margin:0;background:#f6f7f9;color:#222}nav{background:#17223b;color:#fff;padding:12px 22px}nav a{color:#fff;margin-right:16px;text-decoration:none}.wrap{max-width:1100px;margin:24px auto;padding:0 18px}.card{background:#fff;border:"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_support_search[tracking]",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-37"
+    ],
+    "doc": "Support searches by order number / customer email / tracking number and sees only the matching order.",
+    "outcome": "failed",
+    "message": "assert ('FX-0009' in '<!doctype html><html><head><meta charset=\"utf-8\"><title>Operations | ShopRight 2.0 - Retail &amp; Fulfillment</title><style>body{font-family:Arial;margin:0;background:#f6f7f9;color:#222}nav{background:#17223b;color:#fff;padding:12px 22px}nav a{color:#fff;margin-right:16px;text-decoration:none}.wrap{max-width:1100px;margin:24px auto;padding:0 18px}.card{background:#fff;border:"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_admin_dashboard_metrics",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-38",
+      "D4 TC-13"
+    ],
+    "doc": "Admin dashboard loads and shows orders, revenue, refunds, cancellations and fulfillment status.",
+    "outcome": "failed",
+    "message": "assert 500 == 200"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_dashboard_admin_only",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-38",
+      "NFR-03"
+    ],
+    "doc": "Support staff get 403 on the admin dashboard.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_availability_api",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-39",
+      "FR-40"
+    ],
+    "doc": "GET /api/products/1/availability: aggregate 12, and each warehouse with on_hand and reserved.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_availability_api_hides_inactive_products",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-39",
+      "FR-01"
+    ],
+    "doc": "An inactive product returns 404 from the availability API, as on its product page.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 200 == 404"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_availability_api_unknown_product",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-39"
+    ],
+    "doc": "Product 999: 404 with a JSON error.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_login_is_audited",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-42"
+    ],
+    "doc": "A successful login writes an audit_log row.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 0 >= 1"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_inventory_adjustment_is_audited",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-42"
+    ],
+    "doc": "An inventory adjustment writes an audit_log row.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 0 >= 1"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_return_request_is_audited",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-42"
+    ],
+    "doc": "A return request writes an audit_log row.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 0 >= 1"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_admin_can_disable_promotion",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-43"
+    ],
+    "doc": "Admin disables SAVE10 through the app; the promotion row remains with active=0.",
+    "outcome": "failed",
+    "message": "assert ([])"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_order_snapshot_survives_catalog_change",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-44"
+    ],
+    "doc": "After the keyboard is renamed, repriced and deactivated, Alex's order still shows 'Wireless Keyboard' at 49.99.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_reconciliation_finds_payment_and_inventory_problems",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-45"
+    ],
+    "doc": "PAID order with no payment + inventory with reserved > on hand: both reported.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_reconciliation_finds_mismatched_order_total",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-45"
+    ],
+    "doc": "Order total that does not equal subtotal - discount + tax + shipping is reported.",
+    "outcome": "failed",
+    "message": "assert False"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_reconciliation_finds_incomplete_fulfillment",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-45"
+    ],
+    "doc": "Order marked DELIVERED with no shipment is reported.",
+    "outcome": "failed",
+    "message": "assert False"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_reconciliation_does_not_modify_records",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "FR-45",
+      "NFR-15"
+    ],
+    "doc": "Running reconciliation leaves orders, payments and inventory unchanged.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_inventory_admin.py::test_no_route_edits_audit_or_inventory_ledger",
+    "file": "test_inventory_admin.py",
+    "reqs": [
+      "BR-10"
+    ],
+    "doc": "No SQL in the application updates or deletes audit_log or inventory_transactions rows.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_customer_sees_own_orders_list",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-22"
+    ],
+    "doc": "Alex's My Orders lists Alex's order and not Jamie's.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_customer_cannot_open_another_customers_order",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-22",
+      "NFR-03"
+    ],
+    "doc": "Jamie opening Alex's order page gets 403 or 404.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 200 in (403, 404)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_order_api_returns_own_order",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-41",
+      "FR-39"
+    ],
+    "doc": "Alex reading his own order through /api/orders/<id> gets 200 JSON with its items.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_order_api_enforces_ownership",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-41",
+      "NFR-03"
+    ],
+    "doc": "Jamie reading Alex's order through the API gets 403 or 404.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 200 in (403, 404)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_order_api_allows_support_staff",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-41"
+    ],
+    "doc": "Support staff can read any order through the API.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_order_api_requires_login",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-39",
+      "TC-SEC-01"
+    ],
+    "doc": "Logged-out request to /api/orders/<id> does not return the order.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_cancel_within_window",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-23",
+      "BR-02",
+      "TC-BVA-05"
+    ],
+    "doc": "Order placed 19 minutes ago, allocation RESERVED: owner cancels, status CANCELLED.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 'PAID' == 'CANCELLED'"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_cancel_after_window_refused",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-23",
+      "BR-02",
+      "TC-BVA-05"
+    ],
+    "doc": "Order placed 21 minutes ago: cancel refused with a controlled response; still PAID.",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_cancel_refused_once_picking_started",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-23"
+    ],
+    "doc": "Order 5 minutes old but allocation already PICKING: cancel refused; still PAID.",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_cannot_cancel_another_customers_order",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-22",
+      "FR-23",
+      "NFR-03"
+    ],
+    "doc": "Jamie cancelling Alex's order gets 403/404; order stays PAID.",
+    "outcome": "failed",
+    "message": "assert (500 in (403, 404))"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_cancel_records_refund",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-24"
+    ],
+    "doc": "A successful cancellation records a refund (or payment reversal) for the order total.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 0 == 1"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_create_shipment",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-27",
+      "FR-28"
+    ],
+    "doc": "Fulfillment ships an order from warehouse 1: one shipment with carrier, tracking number, status, time.",
+    "outcome": "failed",
+    "message": "assert (500 == 302)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_tracking_numbers_unique",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-28"
+    ],
+    "doc": "Two shipments get different tracking numbers.",
+    "outcome": "failed",
+    "message": "assert (0 == 2)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_ship_unknown_order_controlled",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-28"
+    ],
+    "doc": "Shipping order 9999 (does not exist) returns 404, not a server error.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 500 == 404"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_deliver_single_shipment",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-29"
+    ],
+    "doc": "Order with one shipment: delivering it marks shipment and order DELIVERED.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_order_not_delivered_until_all_shipments_delivered",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-29",
+      "BR-06"
+    ],
+    "doc": "Order with two shipments: delivering one leaves the order not DELIVERED.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 'DELIVERED' != 'DELIVERED'"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_orders_fulfillment.py::test_deliver_unknown_shipment_controlled",
+    "file": "test_orders_fulfillment.py",
+    "reqs": [
+      "FR-29"
+    ],
+    "doc": "Delivering shipment 9999 (does not exist) returns 404, not a server error.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 500 == 404"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_percent_promo_and_tax_after_discount",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-09",
+      "FR-13",
+      "TC-EP-01",
+      "DU-DISC-02"
+    ],
+    "doc": "$100 cart + SAVE10: discount 10.00, tax 6.30 (7% of 90), shipping 6.99, total 103.29.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_promo_ignored_below_minimum",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-10",
+      "TC-EP-02"
+    ],
+    "doc": "$20 cart + SAVE10 (minimum $25): no discount.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_promo_applies_exactly_at_minimum",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-10",
+      "TC-BVA-01"
+    ],
+    "doc": "$25.00 cart + SAVE10: discount 2.50.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_promo_ignored_one_cent_below_minimum",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-10",
+      "TC-BVA-02"
+    ],
+    "doc": "$24.99 cart + SAVE10: no discount.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_unknown_promo_code",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-10",
+      "DU-DISC-01"
+    ],
+    "doc": "An unknown code gives no discount.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_expired_promo_not_applied",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-10"
+    ],
+    "doc": "SAVE10 whose end date has passed gives no discount.",
+    "outcome": "failed",
+    "message": "assert 5.0 == 0"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_future_promo_not_applied",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-10"
+    ],
+    "doc": "SAVE10 that has not started yet gives no discount.",
+    "outcome": "failed",
+    "message": "assert 5.0 == 0"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_category_promo_only_discounts_its_category",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-09",
+      "FR-10"
+    ],
+    "doc": "APPAREL5 on 1 hoodie ($42) + 1 keyboard ($49.99): 5% of the hoodie only = 2.10.",
+    "outcome": "failed",
+    "message": "assert 4.6 == 2.1"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_category_promo_ignored_without_that_category",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-09",
+      "FR-10"
+    ],
+    "doc": "APPAREL5 on a cart with no apparel: no discount.",
+    "outcome": "failed",
+    "message": "assert 1.75 == 0"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_fixed_promo",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-09"
+    ],
+    "doc": "TAKE5 on one keyboard: discount 5.00.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_free_shipping_promo",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-09",
+      "BR-01",
+      "DU-SHIP-02"
+    ],
+    "doc": "FREESHIP on a $49.99 cart: shipping 0.00.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_standard_shipping_fee",
+    "file": "test_pricing.py",
+    "reqs": [
+      "BR-01"
+    ],
+    "doc": "STANDARD shipping costs 6.99.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_expedited_shipping_fee",
+    "file": "test_pricing.py",
+    "reqs": [
+      "BR-01",
+      "DU-SHIP-01"
+    ],
+    "doc": "EXPEDITED shipping costs 14.99.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_d4_tc09_hoodie_save10_expedited",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-09",
+      "FR-13",
+      "BR-01",
+      "D4 TC-09"
+    ],
+    "doc": "1 hoodie + SAVE10 + EXPEDITED: discount 4.20, tax 2.65, shipping 14.99, total 55.44.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_two_order_level_promos_do_not_stack",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-11"
+    ],
+    "doc": "SAVE10 + TAKE5 (neither stackable) on $49.99: only one applies (discount 5.00 at most).",
+    "outcome": "failed",
+    "message": "assert 10.0 <= 5.0"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_same_code_twice_counts_once",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-11"
+    ],
+    "doc": "TAKE5,TAKE5 gives 5.00, not 10.00.",
+    "outcome": "failed",
+    "message": "assert 10.0 == 5"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_discount_never_exceeds_subtotal",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-12"
+    ],
+    "doc": "TAKE5 three times on $8.75: discount at most 8.75, tax not negative.",
+    "outcome": "failed",
+    "message": "assert (15.0 <= 8.75)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_fixed_promo_on_small_cart",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-12"
+    ],
+    "doc": "TAKE5 on a $4.00 cart: discount capped at 4.00.",
+    "outcome": "failed",
+    "message": "assert 5.0 <= 4.0"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_tax_uses_destination_rate",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-13"
+    ],
+    "doc": "Same $100 cart taxed at 0.05 gives 5.00 and at 0.09 gives 9.00.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_half_up_rounding_of_tax[7.5-0.53]",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-14"
+    ],
+    "doc": "Tax at 7% rounds half-up: 0.525 -> 0.53, 0.035 -> 0.04, 0.175 -> 0.18.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_half_up_rounding_of_tax[0.5-0.04]",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-14"
+    ],
+    "doc": "Tax at 7% rounds half-up: 0.525 -> 0.53, 0.035 -> 0.04, 0.175 -> 0.18.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_half_up_rounding_of_tax[2.5-0.18]",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-14"
+    ],
+    "doc": "Tax at 7% rounds half-up: 0.525 -> 0.53, 0.035 -> 0.04, 0.175 -> 0.18.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_pricing.py::test_money_helper_half_up",
+    "file": "test_pricing.py",
+    "reqs": [
+      "FR-14"
+    ],
+    "doc": "domain.money rounds 2.675 -> 2.68 and 1.005 -> 1.01.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_partial_return_of_delivered_item",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-30",
+      "FR-31"
+    ],
+    "doc": "Delivered 3 days ago, 2 hoodies: returning 1 creates a REQUESTED return with item, qty 1 and reason.",
+    "outcome": "failed",
+    "message": "AssertionError: assert None == {'order_item_id': 1, 'qty': 1, 'reason': 'Too small', 'status': 'REQUESTED'}"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_return_refused_before_delivery",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-30"
+    ],
+    "doc": "Order still PAID (not delivered): return request refused, controlled response.",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_electronics_return_window_14_days",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-30",
+      "BR-03"
+    ],
+    "doc": "Keyboard delivered 15 days ago: return refused (electronics window is 14 days).",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_apparel_return_inside_30_days",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-30",
+      "BR-03"
+    ],
+    "doc": "Hoodie delivered 29 days ago: return accepted.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 0 == 1"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_final_sale_not_returnable",
+    "file": "test_returns.py",
+    "reqs": [
+      "BR-03"
+    ],
+    "doc": "Clearance Tee (final sale) delivered yesterday: return refused.",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_return_quantity_capped_at_delivered",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-32"
+    ],
+    "doc": "2 hoodies delivered: a request to return 5 is refused.",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_cannot_return_another_customers_order",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-22",
+      "FR-30"
+    ],
+    "doc": "Jamie requesting a return on Alex's delivered order is refused.",
+    "outcome": "failed",
+    "message": "assert (500 in (403, 404))"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_support_decisions[APPROVED]",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-33"
+    ],
+    "doc": "Support can approve, reject or request more information on a pending return.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_support_decisions[REJECTED]",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-33"
+    ],
+    "doc": "Support can approve, reject or request more information on a pending return.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_support_decisions[NEEDS_INFO]",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-33"
+    ],
+    "doc": "Support can approve, reject or request more information on a pending return.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_support_decision_rejects_unknown_status",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-33"
+    ],
+    "doc": "Decision 'BOGUS' is refused; the return stays REQUESTED.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 'BOGUS' == 'REQUESTED'"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_rejected_return_cannot_be_reopened",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-33"
+    ],
+    "doc": "A REJECTED return cannot be changed to APPROVED.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 'APPROVED' == 'REJECTED'"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_receiving_approved_return_creates_refund",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-34"
+    ],
+    "doc": "Approved return of 1 hoodie marked RECEIVED: one refund record is created.",
+    "outcome": "failed",
+    "message": "AssertionError: assert 0 == 1"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_refund_amount_not_above_captured_payment",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-34",
+      "BR-07"
+    ],
+    "doc": "Support enters a refund of $99,999 on an order paid $96.87: refund refused or capped at the captured amount.",
+    "outcome": "failed",
+    "message": "assert (500 < 500)"
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_returns.py::test_customer_cannot_decide_returns",
+    "file": "test_returns.py",
+    "reqs": [
+      "FR-33",
+      "NFR-03"
+    ],
+    "doc": "A customer posting a return decision gets 403.",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_smoke.py::test_catalog_page_loads",
+    "file": "test_smoke.py",
+    "reqs": [
+      "Starter",
+      "FR-01"
+    ],
+    "doc": "",
+    "outcome": "passed",
+    "message": ""
+  },
+  {
+    "test": "tests/deliverable_4_tests/test_smoke.py::test_login_page_loads",
+    "file": "test_smoke.py",
+    "reqs": [
+      "Starter"
+    ],
+    "doc": "",
+    "outcome": "passed",
+    "message": ""
+  }
+]

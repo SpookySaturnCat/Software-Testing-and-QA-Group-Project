@@ -1,0 +1,7 @@
+# Generated files - recreated automatically, not part of the project
+app.db
+__pycache__/
+*.pyc
+.coverage
+.pytest_cache/
+.DS_Store

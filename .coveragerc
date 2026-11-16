@@ -1,0 +1,14 @@
+# Coverage settings, read automatically by pytest-cov (VS Code "Run with Coverage" and the
+# "Save D4 test evidence" task). Measures the application code only, so the TOTAL line and
+# VS Code's coverage view are the application's coverage, not diluted by the test files.
+[run]
+branch = True
+source = .
+omit =
+    tests/*
+    templates/*
+    .venv/*
+    */__pycache__/*
+
+[report]
+show_missing = False
